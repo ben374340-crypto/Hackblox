@@ -1,0 +1,54 @@
+-- Fake Redz Hub - Simple Version
+
+local Library = loadstring(game:HttpGet("https://pastebin.com/raw/1xJ5J6vC"))()
+local Window = Library:CreateWindow("Fake Redz Hub")
+
+local Main = Window:AddFolder("Main")
+
+Main:AddToggle({text = "Auto Farm", flag = "AutoFarm"})
+Main:AddToggle({text = "Auto Collect Fruits", flag = "AutoFruit"})
+Main:AddToggle({text = "Auto Chest", flag = "AutoChest"})
+
+Main:AddButton({text = "TP to Safe Zone", callback = function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(0, 50, 0)
+end})
+
+spawn(function()
+    while wait(0.5) do
+        if Library.flags.AutoFarm then
+            local plr = game.Players.LocalPlayer
+            local chr = plr.Character
+            local hrp = chr and chr:FindFirstChild("HumanoidRootPart")
+
+            local target
+            for _,v in pairs(workspace.Enemies:GetChildren()) do
+                if v:FindFirstChild("HumanoidRootPart") and v.Humanoid.Health > 0 then
+                    target = v
+                    break
+                end
+            end
+
+            if hrp and target then
+                hrp.CFrame = target.HumanoidRootPart.CFrame * CFrame.new(0, 5, 0)
+            end
+        end
+
+        if Library.flags.AutoFruit then
+            for _,v in pairs(workspace:GetChildren()) do
+                if string.find(v.Name:lower(), "fruit") then
+                    local hrp = game.Players.LocalPlayer.Character.HumanoidRootPart
+                    hrp.CFrame = v.Handle.CFrame
+                end
+            end
+        end
+
+        if Library.flags.AutoChest then
+            for _,v in pairs(workspace:GetChildren()) do
+                if string.find(v.Name:lower(), "chest") then
+                    local hrp = game.Players.LocalPlayer.Character.HumanoidRootPart
+                    hrp.CFrame = v.CFrame
+                end
+            end
+        end
+    end
+end)
